@@ -1,9 +1,27 @@
 #include "../include/fibonacci.hpp"
 
+#include <vector>
+
 // Time: O(2**n), Space: O(2**n)
 long long fibonacci_recursive(long long n) {
     if (n < 0) return -1;
 
     if (n <= 1) return n;
     return fibonacci_recursive(n-1) + fibonacci_recursive(n-2);
+}
+
+//Time: O(n), Space: O(n)
+long long fibonacci_memoization_helper(long long n, std::vector<long long>& mem) {
+    if (n <= 1) return n;
+    if (mem[n] != -1) return mem[n];
+
+    mem[n] = fibonacci_memoization_helper(n-1, mem) + fibonacci_memoization_helper(n-2, mem);
+    return mem[n];
+}
+
+long long fibonacci_memoization(long long n) {
+    if (n < 0) return -1;
+
+    std::vector<long long> mem(n+1, -1);
+    return fibonacci_memoization_helper(n, mem);
 }
