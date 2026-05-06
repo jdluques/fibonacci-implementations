@@ -25,3 +25,18 @@ long long fibonacci_memoization(long long n) {
     std::vector<long long> mem(n+1, -1);
     return fibonacci_memoization_helper(n, mem);
 }
+
+// Time: O(n), Space: O(n)
+long long fibonacci_iterative(long long n) {
+    if (n < 0) return -1;
+
+    std::vector<long long> fibNums(n+1);
+    fibNums[0] = 0;
+    fibNums[1] = 1;
+
+    for (long long i = 2; i < n+1; i++) {
+        fibNums[i] = fibNums[i-1] + fibNums[i-2];
+    }
+
+    return fibNums[n];
+}
