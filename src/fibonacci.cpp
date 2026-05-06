@@ -40,3 +40,19 @@ long long fibonacci_iterative(long long n) {
 
     return fibNums[n];
 }
+
+// Time: O(n), Space: O(1)
+long long fibonacci_iterative_optimized(long long n) {
+    if (n < 0) return -1;
+
+    if (n <= 1) return n;
+
+    long long n_2 = 0, n_1 = 1;
+    for (long long i = 2; i <= n; i++) {
+        long long tmp = n_1;
+        n_1 = n_1 + n_2;
+        n_2 = tmp;
+    }
+
+    return n_1;
+}
