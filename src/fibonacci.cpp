@@ -56,3 +56,32 @@ long long fibonacci_iterative_optimized(long long n) {
 
     return n_1;
 }
+
+// Time: O(log(n)), Space: O(1)
+void matrix_multiplication(long long (&A)[2][2], long long (&B)[2][2]) {
+    long long x = A[0][0] * B[0][0] + A[0][1] * B[1][0];
+    long long y = A[0][0] * B[0][1] + A[0][1] * B[1][1];
+    long long z = A[1][0] * B[0][0] + A[1][1] * B[1][0];
+    long long w = A[1][0] * B[0][1] + A[1][1] * B[1][1];
+
+    A[0][0] = x;
+    A[0][1] = y;
+    A[1][0] = z;
+    A[1][1] = w;
+}
+
+long long fibonacci_exponentiation(long long n) {
+    if (n < 0) return -1;
+
+    if (n <= 1) return n;
+
+    long long F[2][2]   = {{1, 1}, {1, 0}};
+    long long res[2][2] = {{1, 0}, {0, 1}};
+
+    for (; n; n >>= 1) {
+        if (n % 2 == 0) matrix_multiplication(res, F);
+        matrix_multiplication(F, F);
+    }
+
+    return F[0][0];
+}
